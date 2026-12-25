@@ -77,7 +77,14 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.visual{min-height:390px}.navlinks{gap:14px}.cards,.timeline{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.nav{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 0}.menu{display:block}.navlinks{display:none;width:100%;padding:8px 0 14px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav-cta{display:none}.hero{padding:58px 0}.hero-meta{gap:14px;flex-wrap:wrap}.visual{min-height:340px}.orbit{width:300px;height:300px}.core{width:285px;padding:22px}.tag-one{right:0;top:15px}.tag-two{left:0;bottom:18px}.cards,.timeline,.split{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}section{padding:65px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
-@media(max-width:620px){#dashboard iframe{height:1900px!important}}\n</style>
+@media(max-width:620px){#dashboard iframe{height:1900px!important}}\n
+/* FIRST-VIEW ENGINE CONTROL PANEL */
+.engine-wrap{padding:22px 0 30px;background:linear-gradient(180deg,rgba(12,24,41,.98),rgba(7,11,20,.96));border-bottom:1px solid rgba(85,199,255,.22)}
+.engine-panel{border:1px solid rgba(85,199,255,.38);border-radius:16px;padding:22px;background:linear-gradient(135deg,#101f34,#0a1321 70%,#111b2b);box-shadow:0 18px 55px rgba(0,0,0,.35),0 0 35px rgba(22,140,255,.09)}
+.engine-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}.engine-eyebrow{font-size:10px;letter-spacing:2.8px;color:var(--cyan);font-weight:900}.engine-title{font-size:clamp(25px,4vw,36px);margin:4px 0 3px;letter-spacing:-1px}.engine-sub{margin:0;color:var(--muted);font-size:12px}.engine-state{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(233,189,89,.4);border-radius:30px;padding:8px 12px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1px;background:rgba(233,189,89,.07)}.engine-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 16px}.engine-stat{padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:rgba(4,11,20,.42)}.engine-stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;font-weight:800}.engine-stat b{display:block;margin-top:6px;font-size:15px}.engine-actions{display:flex;gap:10px;flex-wrap:wrap}.engine-btn{border:0;border-radius:7px;padding:12px 19px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}.engine-start{background:linear-gradient(110deg,#f0ce78,#dca83c);color:#111}.engine-stop{background:#19283b;color:#d9e8f7;border:1px solid rgba(157,184,220,.25)}.engine-btn:disabled{opacity:.45;cursor:not-allowed}.engine-log{margin-top:15px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#070e19;color:#a9bdd3;font:11px/1.7 monospace;min-height:44px}.engine-warning{margin:13px 0 0;color:#b4c1d1;font-size:11px;line-height:1.6}.founder-line{color:var(--gold);font-weight:800;letter-spacing:.5px}
+@media(max-width:760px){.engine-grid{grid-template-columns:repeat(2,1fr)}.engine-panel{padding:17px}}
+
+</style>
 </head>
 <body>
 <header>
@@ -88,6 +95,26 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <a class="nav-cta" href="#project">PROJECT OVERVIEW ↗</a>
  </div>
 </header>
+<section class="engine-wrap" id="engine-control" aria-labelledby="engine-title" style="padding:22px 0 30px;border-top:0">
+ <div class="container"><div class="engine-panel">
+  <div class="engine-head"><div><div class="engine-eyebrow">V12 ENGINE · PRIMARY CONTROL DECK</div><h2 class="engine-title" id="engine-title">ENGINE CONTROL PANEL</h2><p class="engine-sub">First-view command centre · Deriv MetaTrader 5 project interface</p></div><div class="engine-state"><i class="dot" id="engine-dot" style="background:#f0b95c;box-shadow:0 0 10px #f0b95c"></i><span id="engine-state">STANDBY · PREVIEW</span></div></div>
+  <div class="engine-grid">
+   <div class="engine-stat"><small>ENGINE STATE</small><b id="engine-status">STOPPED</b></div>
+   <div class="engine-stat"><small>MT5 CONNECTION</small><b style="color:#f0b95c">NOT CONNECTED</b></div>
+   <div class="engine-stat"><small>EXECUTION MODE</small><b style="color:var(--cyan)">INTERFACE PREVIEW</b></div>
+   <div class="engine-stat"><small>TRADING COMMANDS</small><b>DISABLED</b></div>
+  </div>
+  <div class="engine-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:4px">
+   <div class="engine-stat"><small>DEMO STAKE AMOUNT</small><label for="demo-stake" class="sr-only">Demo stake amount</label><input id="demo-stake" type="number" min="0" step="0.01" value="0.00" inputmode="decimal" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:7px;background:#07111f;color:var(--white);font:700 16px Arial"><small style="margin-top:6px;letter-spacing:.3px">SIMULATION VALUE ONLY · ACCOUNT CURRENCY</small></div>
+   <div class="engine-stat"><small>DEMO LOT SIZE</small><label for="demo-lots" class="sr-only">Demo lot size</label><input id="demo-lots" type="number" min="0" step="0.01" value="0.00" inputmode="decimal" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:7px;background:#07111f;color:var(--white);font:700 16px Arial"><small style="margin-top:6px;letter-spacing:.3px">SIMULATION VALUE ONLY · NOT AN ORDER</small></div>
+   <div class="engine-stat"><small>FEED SPEED DETECTOR</small><b id="feed-speed" style="color:var(--gold)">OFFLINE · NO MT5 FEED</b><small style="margin-top:6px;letter-spacing:.3px">TICK RATE: — · LATENCY: —</small></div>
+   <div class="engine-stat"><small>RISK / SIZE CHECK</small><b id="size-check" style="color:var(--gold)">WAITING FOR DEMO VALUES</b><small style="margin-top:6px;letter-spacing:.3px">No trades or calculations sent to a broker</small></div>
+  </div>
+  <div class="engine-actions"><button class="engine-btn engine-start" id="engine-start" type="button">▶ START PREVIEW</button><button class="engine-btn engine-stop" id="engine-stop" type="button" disabled>■ STOP PREVIEW</button><a class="engine-btn engine-stop" href="#dashboard" style="display:inline-flex;align-items:center">OPEN FULL DASHBOARD ↗</a></div>
+  <div class="engine-log" id="engine-log" role="status" aria-live="polite">[SYSTEM] PROFIT TUNNELS V12 control interface ready. [LINK] MT5 terminal not connected. [MODE] Preview only; no trades can be sent.</div>
+  <p class="engine-warning"><strong style="color:var(--gold)">Live-execution status:</strong> These buttons only demonstrate the website interface. They do not start or stop an Expert Advisor, connect to Deriv MT5, or place trades. A secure backend and a running MT5 terminal/EA bridge must be implemented and tested before live controls can be enabled. No account credentials should be entered on this public page.</p>
+ </div></div>
+</section>
 <main id="home">
  <div class="container hero">
   <div class="reveal">
@@ -132,12 +159,16 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
  <section id="roadmap"><div class="container">
   <div class="section-head reveal"><div class="overline">03 / DEVELOPMENT ROADMAP</div><h2 class="section-title">Progress through defined stages.</h2><p>Development status is shown honestly. Planned components are not represented as completed features.</p></div>
   <div class="timeline">
-   <article class="phase reveal"><div class="number">01</div><span class="badge">Early draft</span><h3>Market analyser</h3><p>An initial analysis-only code draft exists. Compilation and testing are still required.</p></article>
-   <article class="phase reveal"><div class="number">02</div><span class="badge">Planned</span><h3>Signal module</h3><p>Entry-condition research, signal validation and clear rule definitions.</p></article>
-   <article class="phase reveal"><div class="number">03</div><span class="badge">Planned</span><h3>Risk controls</h3><p>Design and review of protective rules and position-limit logic.</p></article>
-   <article class="phase reveal"><div class="number">04</div><span class="badge">Planned</span><h3>Session logic</h3><p>Research into configurable time filters and instrument-specific limitations.</p></article>
-   <article class="phase reveal"><div class="number">05</div><span class="badge">Planned</span><h3>Integration review</h3><p>Check that separate modules work together as intended in a test environment.</p></article>
-   <article class="phase reveal"><div class="number">06</div><span class="badge">Planned</span><h3>Simulation testing</h3><p>Document results, limitations, errors and areas requiring further work.</p></article>
+   <article class="phase reveal"><div class="number">01</div><span class="badge">Early draft</span><h3>Market analyser</h3><p>Initial analysis-only code draft. Compilation, verification and testing remain outstanding.</p></article>
+   <article class="phase reveal"><div class="number">02</div><span class="badge">Planned</span><h3>Signal module</h3><p>Define entry-condition research, signal validation and clear rule definitions.</p></article>
+   <article class="phase reveal"><div class="number">03</div><span class="badge">Planned</span><h3>Risk and position sizing</h3><p>Design safeguards for stake values, lot-size limits, exposure checks and invalid-size rejection. No automatic sizing is assumed until verified.</p></article>
+   <article class="phase reveal"><div class="number">04</div><span class="badge">Planned</span><h3>Session logic</h3><p>Research configurable London and New York session filters for suitable instruments, with separate rules for synthetic markets.</p></article>
+   <article class="phase reveal"><div class="number">05</div><span class="badge">Planned</span><h3>Market-speed detector</h3><p>Connect a genuine market-data feed and measure tick rate, feed delay and stale-data conditions. The website preview alone cannot detect live market speed.</p></article>
+   <article class="phase reveal"><div class="number">06</div><span class="badge">Planned</span><h3>MT5 connection layer</h3><p>Build and verify a secure connection to a running MT5 terminal, with clear disconnected and error states.</p></article>
+   <article class="phase reveal"><div class="number">07</div><span class="badge">Planned</span><h3>Execution safeguards</h3><p>Design order checks, duplicate-action protection, stop controls and explicit user confirmation before any live execution.</p></article>
+   <article class="phase reveal"><div class="number">08</div><span class="badge">Planned</span><h3>Module integration</h3><p>Review that analysis, sizing, session, speed and connection modules work together in a controlled test environment.</p></article>
+   <article class="phase reveal"><div class="number">09</div><span class="badge">Planned</span><h3>Backtesting and demo validation</h3><p>Test on historical data and a demo account, record errors and limitations, and avoid treating simulated results as guarantees.</p></article>
+   <article class="phase reveal"><div class="number">10</div><span class="badge">Planned</span><h3>Security review and release</h3><p>Review credentials handling, access controls, documentation, recovery procedures and release readiness before any public deployment.</p></article>
   </div>
  </div></section>
 
@@ -173,6 +204,10 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
  <section id="project"><div class="container">
   <div class="section-head reveal"><div class="overline">05 / PROJECT INFORMATION</div><h2 class="section-title">PROFIT TUNNELS V12</h2><p>A private software-development project with a focus on structured research, responsible testing and continuous improvement.</p></div>
+  <div class="cards" style="margin-bottom:18px">
+   <div class="card"><div class="overline">FOUNDER & PROJECT DIRECTOR</div><h3 style="font-size:22px;margin:7px 0 2px;color:var(--gold)">DARELL HERMAN GOMAXAB</h3><p class="muted" style="margin:0;font-size:12px">Founder · PROFIT TUNNELS V12</p></div>
+   <div class="card"><div class="overline">AI DEVELOPMENT ASSISTANT</div><h3 style="font-size:22px;margin:7px 0 2px;color:var(--cyan)">CHATGPT · OPENAI</h3><p class="muted" style="margin:0;font-size:12px">AI-assisted drafting and development support. Not a project owner, employee or official OpenAI partnership.</p></div>
+  </div>
   <div class="notice">Important information: This project website is informational only. It does not provide investment advice, trading signals or a promise of income. Financial markets involve risk. Any software testing should be carried out in a demo or simulated environment. Simulated or historical results do not guarantee future performance.</div>
  </div></section>
 </main>
@@ -300,8 +335,8 @@ h1{font-size:clamp(25px,4vw,34px);margin:0 0 5px;letter-spacing:-.8px}
 
 &lt;div class=&quot;grid stats&quot;&gt;
   &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;PROJECT VERSION&lt;/div&gt;&lt;div class=&quot;stat-value gold&quot;&gt;V12&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Engine designation&lt;/div&gt;&lt;/div&gt;
-  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;PROJECT STATUS&lt;/div&gt;&lt;div class=&quot;stat-value blue&quot; style=&quot;font-size:21px&quot;&gt;In development&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Early development stage&lt;/div&gt;&lt;/div&gt;
-  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;ROADMAP STAGES&lt;/div&gt;&lt;div class=&quot;stat-value&quot;&gt;6&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Planned development phases&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;PROJECT STATUS&lt;/div&gt;&lt;div class=&quot;stat-value blue&quot; style=&quot;font-size:21px&quot;&gt;In development&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Early development stage · 10 planned phases&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;ROADMAP STAGES&lt;/div&gt;&lt;div class=&quot;stat-value&quot;&gt;10&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Planned development phases&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;TEST STATUS&lt;/div&gt;&lt;div class=&quot;stat-value amber&quot; style=&quot;font-size:21px&quot;&gt;Not tested&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Compilation and simulation pending&lt;/div&gt;&lt;/div&gt;
  &lt;/div&gt;
 
@@ -351,7 +386,7 @@ h1{font-size:clamp(25px,4vw,34px);margin:0 0 5px;letter-spacing:-.8px}
    &lt;/section&gt;
   &lt;/div&gt;
  &lt;/div&gt;
- &lt;div class=&quot;footer&quot;&gt;&lt;span&gt;© 2026 PROFIT TUNNELS V12 · PRIVATE DEVELOPMENT PROJECT&lt;/span&gt;&lt;span&gt;Dashboard preview · No founder name displayed&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;footer&quot;&gt;&lt;span&gt;© 2026 PROFIT TUNNELS V12 · PRIVATE DEVELOPMENT PROJECT&lt;/span&gt;&lt;span&gt;Founder: DARELL HERMAN GOMAXAB · AI development assistant: ChatGPT (OpenAI)&lt;/span&gt;&lt;/div&gt;
 &lt;/main&gt;
 &lt;/div&gt;
 
@@ -399,8 +434,49 @@ h1{font-size:clamp(25px,4vw,34px);margin:0 0 5px;letter-spacing:-.8px}
           referrerpolicy="no-referrer"></iframe>
 </section>
 
-<footer><div class="container footer-row"><span>© 2026 PROFIT TUNNELS V12 · PRIVATE DEVELOPMENT PROJECT</span><span>Official project website concept · No founder name displayed</span></div></footer>
+<footer><div class="container footer-row"><span>© 2026 PROFIT TUNNELS V12 · PRIVATE DEVELOPMENT PROJECT</span><span>Founder: DARELL HERMAN GOMAXAB · Official project website</span></div></footer>
 <script>
+
+const engineStart=document.getElementById('engine-start');
+const engineStop=document.getElementById('engine-stop');
+const engineStatus=document.getElementById('engine-status');
+const engineState=document.getElementById('engine-state');
+const engineDot=document.getElementById('engine-dot');
+const engineLog=document.getElementById('engine-log');
+function setEnginePreview(running){
+ engineStatus.textContent=running?'PREVIEW RUNNING':'STOPPED';
+ engineState.textContent=running?'PREVIEW ACTIVE · NO MT5 LINK':'STANDBY · PREVIEW';
+ engineDot.style.background=running?'#54d6a0':'#f0b95c';
+ engineDot.style.boxShadow=running?'0 0 10px #54d6a0':'0 0 10px #f0b95c';
+ engineStart.disabled=running; engineStop.disabled=!running;
+ engineLog.textContent=running
+  ? '[SYSTEM] Preview mode started. [LINK] MT5 remains NOT CONNECTED. [EXECUTION] No trading commands sent.'
+  : '[SYSTEM] Preview stopped. [LINK] MT5 remains NOT CONNECTED. [EXECUTION] No trading commands sent.';
+}
+engineStart.addEventListener('click',()=>setEnginePreview(true));
+engineStop.addEventListener('click',()=>setEnginePreview(false));
+// Stake and lot fields are display-only simulation inputs; they never create orders.
+const demoStake=document.getElementById('demo-stake');
+const demoLots=document.getElementById('demo-lots');
+const sizeCheck=document.getElementById('size-check');
+function refreshDemoSize(){
+ const stake=Number(demoStake.value), lots=Number(demoLots.value);
+ if(!Number.isFinite(stake)||!Number.isFinite(lots)||stake<0||lots<0){sizeCheck.textContent='INVALID DEMO VALUE';sizeCheck.style.color='#ff8b8b';return;}
+ sizeCheck.textContent=(stake===0&&lots===0)?'WAITING FOR DEMO VALUES':'VALUES ENTERED · DEMO ONLY';
+ sizeCheck.style.color='var(--cyan)';
+}
+demoStake.addEventListener('input',refreshDemoSize);
+demoLots.addEventListener('input',refreshDemoSize);
+// The speed detector stays offline until a genuine, authenticated market-data feed exists.
+// A future backend can call recordMarketTick() for each received tick.
+let lastMarketTick=null, tickIntervals=[];
+function recordMarketTick(timestamp=performance.now()){
+ if(lastMarketTick!==null){tickIntervals.push(timestamp-lastMarketTick);if(tickIntervals.length>20)tickIntervals.shift();}
+ lastMarketTick=timestamp;
+ const speed=document.getElementById('feed-speed');
+ if(tickIntervals.length){const avg=tickIntervals.reduce((a,b)=>a+b,0)/tickIntervals.length;speed.textContent='FEED ACTIVE · '+(1000/avg).toFixed(1)+' TICKS/S';speed.style.color='var(--green)';}
+}
+
 const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
 menu.addEventListener('click',()=>links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
