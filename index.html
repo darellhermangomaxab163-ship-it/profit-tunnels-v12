@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="PROFIT TUNNELS V12 — private algorithmic market-analysis software development project.">
+<title>PROFIT TUNNELS V12 | Official Project</title>
+<style>
+:root{--bg:#070b14;--panel:#0d1524;--panel2:#111d30;--blue:#168cff;--cyan:#55c7ff;--gold:#e9bd59;--white:#f5f7fb;--muted:#9baac0;--line:rgba(157,184,220,.15);--green:#54d6a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 8%,rgba(22,140,255,.16),transparent 34%),radial-gradient(ellipse at 10% 48%,rgba(233,189,89,.07),transparent 30%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,46px 46px,46px 46px}
+a{color:inherit;text-decoration:none}.container{width:min(1160px,91%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.8px;font-size:14px;line-height:1.2}
+.logo{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:16px;background:linear-gradient(145deg,rgba(233,189,89,.13),rgba(22,140,255,.1));box-shadow:0 0 24px rgba(22,140,255,.12)}
+.brand small{display:block;color:var(--blue);font-size:9px;letter-spacing:4px;margin-top:5px}
+.navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px;font-weight:700}
+.navlinks a:hover,.navlinks a.active{color:var(--gold)}
+.nav-cta{border:1px solid rgba(233,189,89,.55);padding:9px 14px;border-radius:7px;color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:7px;font-size:20px}
+.hero{min-height:660px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:44px;padding:78px 0 84px}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(45px,7vw,82px);line-height:.98;letter-spacing:-3px;margin:22px 0}
+h1 span{color:var(--blue);text-shadow:0 0 35px rgba(22,140,255,.25)}
+.lead{font-size:17px;color:var(--muted);max-width:580px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:7px;font-size:13px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(110deg,#f0ce78,#dca83c);color:#10131a;box-shadow:0 8px 28px rgba(233,189,89,.14)}
+.btn-outline{border:1px solid rgba(85,199,255,.48);color:#c5eaff;background:rgba(22,140,255,.06)}
+.hero-meta{display:flex;gap:25px;margin-top:38px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:1px}
+.hero-meta b{display:block;color:var(--white);font-size:13px;letter-spacing:0;margin-bottom:3px}
+.visual{position:relative;min-height:430px;display:grid;place-items:center}
+.orbit{position:absolute;width:370px;height:370px;border:1px solid rgba(22,140,255,.25);border-radius:50%;box-shadow:0 0 70px rgba(22,140,255,.08),inset 0 0 50px rgba(22,140,255,.05)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(233,189,89,.16);border-radius:50%;inset:28px}
+.orbit:after{inset:65px;border-color:rgba(22,140,255,.22)}
+.core{position:relative;width:min(330px,90%);padding:29px;border:1px solid rgba(85,199,255,.3);border-radius:18px;background:linear-gradient(145deg,rgba(17,29,48,.96),rgba(7,14,25,.96));box-shadow:0 25px 90px rgba(0,0,0,.45),0 0 40px rgba(22,140,255,.12)}
+.core-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.core h2{font-size:30px;letter-spacing:2px;margin:20px 0 3px}
+.core h2 span{color:var(--gold)}
+.core p{color:var(--muted);font-size:12px;margin:0}
+.chart{height:105px;margin:24px 0 15px;display:flex;align-items:end;gap:7px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(255,255,255,.05) 26px)}
+.bar{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(to top,rgba(22,140,255,.25),var(--cyan));opacity:.9}
+.bar:nth-child(1){height:30%}.bar:nth-child(2){height:43%}.bar:nth-child(3){height:37%}.bar:nth-child(4){height:57%}.bar:nth-child(5){height:48%}.bar:nth-child(6){height:70%}.bar:nth-child(7){height:61%}.bar:nth-child(8){height:82%}.bar:nth-child(9){height:74%}.bar:nth-child(10){height:94%}
+.core-bottom{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.float-tag{position:absolute;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:#101b2c;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:11px;color:var(--muted)}
+.float-tag b{color:var(--gold);display:block;font-size:13px}.tag-one{top:48px;right:-3px}.tag-two{bottom:46px;left:-5px}
+section{padding:82px 0;border-top:1px solid var(--line)}
+.section-head{max-width:720px;margin-bottom:35px}
+.overline{font-size:10px;color:var(--blue);font-weight:900;letter-spacing:3px;text-transform:uppercase}
+h2.section-title{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:10px 0 13px;letter-spacing:-1px}
+.section-head p,.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{padding:25px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(17,29,48,.9),rgba(10,17,29,.92));transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(22,140,255,.45)}
+.icon{width:39px;height:39px;border-radius:10px;display:grid;place-items:center;color:var(--gold);background:rgba(233,189,89,.1);border:1px solid rgba(233,189,89,.2);font-size:18px;margin-bottom:18px}
+.card h3{font-size:17px;margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.feature-list{display:grid;gap:13px}
+.feature{display:flex;gap:13px;padding:15px;border:1px solid var(--line);border-radius:10px;background:rgba(13,21,36,.72)}
+.check{color:var(--green);font-weight:900}.feature b{display:block;font-size:13px}.feature span:last-child{font-size:12px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.phase{position:relative;padding:23px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.phase .number{font-size:28px;font-weight:900;color:rgba(85,199,255,.45)}
+.badge{display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(233,189,89,.35);border-radius:30px;padding:4px 9px;margin:7px 0}
+.phase h3{margin:5px 0;font-size:16px}.phase p{font-size:12px;color:var(--muted);margin:0}
+.banner{padding:35px;border-radius:15px;border:1px solid rgba(22,140,255,.25);background:linear-gradient(110deg,rgba(22,140,255,.12),rgba(233,189,89,.07));display:flex;justify-content:space-between;align-items:center;gap:25px}
+.banner h2{margin:0 0 5px;font-size:25px}.banner p{margin:0;color:var(--muted);font-size:13px}
+.notice{padding:17px 20px;border-left:3px solid var(--gold);background:rgba(233,189,89,.07);border-radius:0 9px 9px 0;color:var(--muted);font-size:12px}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.reveal.show{opacity:1;transform:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.visual{min-height:390px}.navlinks{gap:14px}.cards,.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.nav{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 0}.menu{display:block}.navlinks{display:none;width:100%;padding:8px 0 14px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav-cta{display:none}.hero{padding:58px 0}.hero-meta{gap:14px;flex-wrap:wrap}.visual{min-height:340px}.orbit{width:300px;height:300px}.core{width:285px;padding:22px}.tag-one{right:0;top:15px}.tag-two{left:0;bottom:18px}.cards,.timeline,.split{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}section{padding:65px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+@media(max-width:620px){#dashboard iframe{height:1900px!important}}\n</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#home"><div class="logo">PT</div><div>PROFIT TUNNELS<small>V12 ENGINE</small></div></a>
+  <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+  <nav class="navlinks" id="navlinks"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#roadmap">ROADMAP</a><a href="#description">PROJECT</a><a href="#security">SECURITY & IP</a><a href="#dashboard">DASHBOARD</a></nav>
+  <a class="nav-cta" href="#project">PROJECT OVERVIEW ↗</a>
+ </div>
+</header>
+<main id="home">
+ <div class="container hero">
+  <div class="reveal">
+   <div class="kicker"><i class="dot"></i> PRIVATE SOFTWARE DEVELOPMENT</div>
+   <h1>PROFIT<br><span>TUNNELS</span><br>V12</h1>
+   <p class="lead">A structured market-analysis software project exploring technical indicators, modular system design and disciplined development for MetaTrader 5.</p>
+   <div class="actions"><a class="btn btn-gold" href="#about">DISCOVER THE PROJECT&nbsp; ↗</a><a class="btn btn-outline" href="#roadmap">VIEW DEVELOPMENT ROADMAP</a></div>
+   <div class="hero-meta"><div><b>V12</b>ENGINE CONCEPT</div><div><b>MT5</b>PLATFORM FOCUS</div><div><b>IN DEVELOPMENT</b>PROJECT STATUS</div></div>
+  </div>
+  <div class="visual reveal" aria-label="Decorative software dashboard illustration">
+   <div class="orbit"></div>
+   <div class="float-tag tag-one"><b>MODULAR DESIGN</b>System architecture</div>
+   <div class="float-tag tag-two"><b>TEST FIRST</b>Simulation-led process</div>
+   <div class="core">
+    <div class="core-top"><span>PROJECT INTERFACE</span><span>V12 / CONCEPT</span></div>
+    <h2>PROFIT <span>TUNNELS</span></h2><p>MARKET ANALYSIS ENGINE</p>
+    <div class="chart"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+    <div class="core-bottom"><span>VISUAL CONCEPT — NOT LIVE DATA</span><span>V12</span></div>
+   </div>
+  </div>
+ </div>
+
+ <section id="about"><div class="container">
+  <div class="section-head reveal"><div class="overline">01 / THE PROJECT</div><h2 class="section-title">Built with a system-first mindset.</h2><p>PROFIT TUNNELS V12 is a private development initiative focused on researching and building a clearly structured technical-analysis tool. The project is being developed in stages, with each component reviewed before moving forward.</p></div>
+  <div class="cards">
+   <article class="card reveal"><div class="icon">◇</div><h3>Clear architecture</h3><p>Separate system components make the project easier to understand, review and maintain.</p></article>
+   <article class="card reveal"><div class="icon">⌁</div><h3>Measured development</h3><p>Features are planned, drafted and tested step by step instead of being treated as complete prematurely.</p></article>
+   <article class="card reveal"><div class="icon">◎</div><h3>Responsible research</h3><p>Focus on transparent logic, risk awareness and realistic evaluation in a simulated environment.</p></article>
+  </div>
+ </div></section>
+
+ <section id="technology"><div class="container split">
+  <div class="section-head reveal"><div class="overline">02 / TECHNOLOGY</div><h2 class="section-title">A modular approach to market analysis.</h2><p>The planned architecture separates market context, signal research and risk-control concepts. These are development areas—not claims of a finished or profitable automated trading system.</p></div>
+  <div class="feature-list reveal">
+   <div class="feature"><span class="check">✓</span><div><b>Higher-timeframe analysis</b><span>Research into broader market direction and context.</span></div></div>
+   <div class="feature"><span class="check">✓</span><div><b>Signal-condition research</b><span>Study of indicator conditions and validation logic.</span></div></div>
+   <div class="feature"><span class="check">✓</span><div><b>Risk-management concepts</b><span>Position limits, protective exits and predefined rules.</span></div></div>
+   <div class="feature"><span class="check">✓</span><div><b>Testing and documentation</b><span>Review system behaviour in demo or simulated conditions.</span></div></div>
+  </div>
+ </div></section>
+
+ <section id="roadmap"><div class="container">
+  <div class="section-head reveal"><div class="overline">03 / DEVELOPMENT ROADMAP</div><h2 class="section-title">Progress through defined stages.</h2><p>Development status is shown honestly. Planned components are not represented as completed features.</p></div>
+  <div class="timeline">
+   <article class="phase reveal"><div class="number">01</div><span class="badge">Early draft</span><h3>Market analyser</h3><p>An initial analysis-only code draft exists. Compilation and testing are still required.</p></article>
+   <article class="phase reveal"><div class="number">02</div><span class="badge">Planned</span><h3>Signal module</h3><p>Entry-condition research, signal validation and clear rule definitions.</p></article>
+   <article class="phase reveal"><div class="number">03</div><span class="badge">Planned</span><h3>Risk controls</h3><p>Design and review of protective rules and position-limit logic.</p></article>
+   <article class="phase reveal"><div class="number">04</div><span class="badge">Planned</span><h3>Session logic</h3><p>Research into configurable time filters and instrument-specific limitations.</p></article>
+   <article class="phase reveal"><div class="number">05</div><span class="badge">Planned</span><h3>Integration review</h3><p>Check that separate modules work together as intended in a test environment.</p></article>
+   <article class="phase reveal"><div class="number">06</div><span class="badge">Planned</span><h3>Simulation testing</h3><p>Document results, limitations, errors and areas requiring further work.</p></article>
+  </div>
+ </div></section>
+
+ 
+ <section id="description"><div class="container">
+  <div class="section-head reveal"><div class="overline">04 / PROJECT DESCRIPTION</div>
+   <h2 class="section-title">What is PROFIT TUNNELS V12?</h2>
+   <p>PROFIT TUNNELS V12 is a privately developed software project intended to research and organise technical market-analysis methods for the MetaTrader 5 environment. Its planned architecture separates market-trend analysis, signal-condition research, risk-control rules and testing tools into distinct modules.</p>
+  </div>
+  <div class="cards">
+   <article class="card reveal"><div class="icon">⌘</div><h3>Purpose</h3><p>To explore whether clearly defined technical rules can be translated into understandable, testable software components.</p></article>
+   <article class="card reveal"><div class="icon">▦</div><h3>Platform focus</h3><p>The project is being designed around MetaTrader 5 and its MQL5 development environment. Compatibility and behaviour must be verified through testing.</p></article>
+   <article class="card reveal"><div class="icon">◷</div><h3>Current status</h3><p>Early development. An initial analysis-only code draft exists, but it has not yet been confirmed as compiled, tested or production-ready.</p></article>
+  </div>
+ </div></section>
+
+ <section id="security"><div class="container">
+  <div class="section-head reveal"><div class="overline">05 / SECURITY & INTELLECTUAL PROPERTY</div>
+   <h2 class="section-title">Protect the project. Respect the limits.</h2>
+   <p>PROFIT TUNNELS V12 is intended to remain a private project. Security measures can reduce unauthorised access and copying, but no software protection method can guarantee that code will never be copied, modified or reverse-engineered.</p>
+  </div>
+  <div class="cards">
+   <article class="card reveal"><div class="icon">⌑</div><h3>Source-code control</h3><p>Keep editable source files in a private, access-controlled location. Share them only with people who genuinely need access. Never publish passwords, account credentials or private keys.</p></article>
+   <article class="card reveal"><div class="icon">◇</div><h3>Ownership records</h3><p>Keep dated copies of original code, design files, project notes and version history. Add a clear copyright and private-development notice to original project materials.</p></article>
+   <article class="card reveal"><div class="icon">▣</div><h3>Build and release security</h3><p>When a tested release is eventually ready, distribute only through a controlled channel. A compiled program can make casual source access harder, but it is not unbreakable protection.</p></article>
+  </div>
+  <div class="notice" style="margin-top:20px"><strong style="color:var(--gold)">Important:</strong> “IP” in this section means intellectual property—such as original code, branding and documentation. It is different from an internet Protocol (IP) address. Do not publish a private network address, login details or server credentials on the public website.</div>
+ </div></section>
+
+ <section id="standards"><div class="container">
+  <div class="banner reveal"><div><div class="overline">04 / DEVELOPMENT PRINCIPLES</div><h2>Test carefully. Report honestly.</h2><p>No performance promises. No claims of guaranteed returns. Clear development status at every stage.</p></div><a class="btn btn-gold" href="#project">PROJECT DETAILS&nbsp; ↗</a></div>
+ </div></section>
+
+ <section id="project"><div class="container">
+  <div class="section-head reveal"><div class="overline">05 / PROJECT INFORMATION</div><h2 class="section-title">PROFIT TUNNELS V12</h2><p>A private software-development project with a focus on structured research, responsible testing and continuous improvement.</p></div>
+  <div class="notice">Important information: This project website is informational only. It does not provide investment advice, trading signals or a promise of income. Financial markets involve risk. Any software testing should be carried out in a demo or simulated environment. Simulated or historical results do not guarantee future performance.</div>
+ </div></section>
+</main>
+
+<section id="dashboard" style="padding:0;border-top:1px solid rgba(157,184,220,.15);">
+  <div style="padding:34px 0 18px;text-align:center;background:#070b14;color:#f4f7fb;font-family:Arial,Helvetica,sans-serif;">
+    <div style="font-size:10px;letter-spacing:3px;color:#168cff;font-weight:800;">PROJECT CONTROL CENTRE</div>
+    <h2 style="font-size:clamp(28px,5vw,42px);margin:8px 0;">PROFIT TUNNELS V12 Dashboard</h2>
+    <p style="color:#9aaac0;margin:0 auto;max-width:650px;padding:0 15px;font-size:13px;">Project status, development roadmap, system modules and security checklist in one place.</p>
+  </div>
+  <iframe title="PROFIT TUNNELS V12 Project Dashboard"
+          srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#070b14&quot;&gt;
+&lt;title&gt;PROFIT TUNNELS V12 | Project Dashboard&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#070b14;--side:#0b1321;--panel:#101b2d;--panel2:#142239;--blue:#168cff;--gold:#e9bd59;--text:#f4f7fb;--muted:#9aaac0;--line:rgba(160,185,220,.14);--green:#52d6a0;--amber:#f0b95c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Arial,Helvetica,sans-serif}
+button{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+aside{background:var(--side);border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px 27px;border-bottom:1px solid var(--line);font-weight:900;letter-spacing:1.4px}
+.logo{width:39px;height:39px;border:1px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);background:rgba(233,189,89,.08)}
+.brand small{display:block;font-size:9px;color:var(--blue);letter-spacing:4px;margin-top:3px}
+.label{color:#60738d;font-size:9px;font-weight:800;letter-spacing:2px;margin:25px 10px 10px}
+nav{display:grid;gap:6px}
+nav a{padding:11px 12px;border-radius:8px;color:var(--muted);text-decoration:none;display:flex;gap:12px;align-items:center;font-size:13px}
+nav a.active,nav a:hover{background:rgba(22,140,255,.12);color:#d8edff}
+nav a.active{border-left:2px solid var(--blue)}
+.side-note{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px}
+.side-note b{display:block;color:var(--gold);margin-bottom:5px}
+main{min-width:0;padding:27px clamp(17px,3vw,40px) 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}
+.breadcrumb{color:var(--muted);font-size:12px}.breadcrumb b{color:var(--text)}
+.topright{display:flex;align-items:center;gap:10px}
+.pill{border:1px solid rgba(240,185,92,.3);background:rgba(240,185,92,.08);color:var(--amber);border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#152c48;border:1px solid rgba(22,140,255,.4);color:#a9d8ff;font-weight:800}
+h1{font-size:clamp(25px,4vw,34px);margin:0 0 5px;letter-spacing:-.8px}
+.subtitle{color:var(--muted);margin:0 0 25px;font-size:13px}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+.card{background:linear-gradient(145deg,var(--panel),#0c1626);border:1px solid var(--line);border-radius:12px;padding:19px;min-width:0}
+.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:27px;font-weight:800;margin:8px 0 2px}.stat-foot{font-size:10px;color:var(--muted)}
+.gold{color:var(--gold)}.blue{color:#65bdff}.green{color:var(--green)}.amber{color:var(--amber)}
+.content{grid-template-columns:1.45fr 1fr;align-items:start}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.card-head h2{font-size:15px;margin:0}.tiny{font-size:10px;color:var(--muted)}
+.progress-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin:16px 0 7px}
+.track{height:7px;border-radius:20px;background:#202e42;overflow:hidden}
+.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--blue),#60c9ff)}
+.fill.goldfill{background:linear-gradient(90deg,#b88932,var(--gold))}
+.stage{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.stage:last-child{border:0}.stage-num{width:29px;height:29px;flex:none;border-radius:8px;background:#14243a;color:#7dc7ff;display:grid;place-items:center;font-weight:800;font-size:11px}
+.stage b{display:block;font-size:12px}.stage small{color:var(--muted);font-size:10px}
+.status{margin-left:auto;align-self:center;white-space:nowrap;border-radius:20px;padding:4px 8px;font-size:9px;background:rgba(240,185,92,.09);color:var(--amber);border:1px solid rgba(240,185,92,.2)}
+.status.done{color:var(--green);background:rgba(82,214,160,.08);border-color:rgba(82,214,160,.2)}
+.status.draft{color:#75c6ff;background:rgba(22,140,255,.08);border-color:rgba(22,140,255,.2)}
+.modules{grid-template-columns:repeat(2,1fr)}
+.module{padding:15px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.015)}
+.module b{font-size:12px;display:block;margin-bottom:5px}.module p{margin:0;color:var(--muted);font-size:10px}
+.security-list{display:grid;gap:11px}.security-item{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:var(--muted)}
+.tick{color:var(--green);font-weight:900}.pending{color:var(--amber);font-weight:900}
+.notice{margin-top:18px;border-left:3px solid var(--gold);background:rgba(233,189,89,.07);padding:13px 15px;border-radius:0 8px 8px 0;color:var(--muted);font-size:10px}
+.footer{margin-top:24px;color:#71829a;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}}
+@media(max-width:620px){.app{display:block}aside{display:none}main{padding:18px 14px 30px}.top{margin-bottom:24px}.topright .pill{display:none}.stats{gap:9px}.card{padding:15px}.stat-value{font-size:23px}.modules{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:5px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;app&quot;&gt;
+&lt;aside&gt;
+ &lt;div class=&quot;brand&quot;&gt;&lt;div class=&quot;logo&quot;&gt;PT&lt;/div&gt;&lt;div&gt;PROFIT TUNNELS&lt;small&gt;V12 ENGINE&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;label&quot;&gt;WORKSPACE&lt;/div&gt;
+ &lt;nav&gt;
+  &lt;a class=&quot;active&quot; href=&quot;#overview&quot;&gt;▦ &amp;nbsp; Dashboard&lt;/a&gt;
+  &lt;a href=&quot;#roadmap&quot;&gt;◷ &amp;nbsp; Development roadmap&lt;/a&gt;
+  &lt;a href=&quot;#modules&quot;&gt;⌘ &amp;nbsp; System modules&lt;/a&gt;
+  &lt;a href=&quot;#security&quot;&gt;◇ &amp;nbsp; Security &amp; IP&lt;/a&gt;
+ &lt;/nav&gt;
+ &lt;div class=&quot;label&quot;&gt;PROJECT&lt;/div&gt;
+ &lt;nav&gt;&lt;a href=&quot;#information&quot;&gt;ⓘ &amp;nbsp; Project information&lt;/a&gt;&lt;/nav&gt;
+ &lt;div class=&quot;side-note&quot;&gt;&lt;b&gt;PRIVATE PROJECT&lt;/b&gt;Internal project overview. No live account connection or trading functions are included in this dashboard.&lt;/div&gt;
+&lt;/aside&gt;
+&lt;main id=&quot;overview&quot;&gt;
+ &lt;div class=&quot;top&quot;&gt;&lt;div class=&quot;breadcrumb&quot;&gt;Workspace / &lt;b&gt;Project dashboard&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;topright&quot;&gt;&lt;span class=&quot;pill&quot;&gt;● DEVELOPMENT MODE&lt;/span&gt;&lt;div class=&quot;avatar&quot;&gt;PT&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;h1&gt;Project dashboard&lt;/h1&gt;
+ &lt;p class=&quot;subtitle&quot;&gt;A central overview of PROFIT TUNNELS V12 development, modules and protection checklist.&lt;/p&gt;
+
+ &lt;section id=&quot;bot-controls&quot; style=&quot;margin:22px 0 26px;padding:22px;border:1px solid rgba(22,140,255,.42);border-radius:16px;background:linear-gradient(135deg,#101d31 0%,#0b1422 65%,#111b2a 100%);box-shadow:0 14px 40px rgba(0,0,0,.22);&quot;&gt;
+  &lt;div style=&quot;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;&quot;&gt;
+   &lt;div&gt;
+    &lt;div class=&quot;stat-label&quot; style=&quot;color:#55c7ff;letter-spacing:2px;&quot;&gt;V12 ENGINE · CONTROL DECK&lt;/div&gt;
+    &lt;h2 style=&quot;margin:5px 0 4px;font-size:25px;&quot;&gt;Engine Control Panel&lt;/h2&gt;
+    &lt;p style=&quot;margin:0;color:var(--muted);font-size:12px;&quot;&gt;Central status and demo-control interface&lt;/p&gt;
+   &lt;/div&gt;
+   &lt;span id=&quot;pt-status&quot; class=&quot;pill&quot; style=&quot;padding:9px 13px;color:#f0b95c;border:1px solid rgba(240,185,92,.3);&quot;&gt;● STOPPED&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div style=&quot;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:20px 0;&quot;&gt;
+   &lt;div class=&quot;card&quot; style=&quot;padding:13px;background:#0a1423;&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;MT5 LINK&lt;/div&gt;&lt;div id=&quot;pt-link&quot; style=&quot;font-weight:800;color:#f0b95c;&quot;&gt;NOT CONNECTED&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;No terminal handshake&lt;/div&gt;&lt;/div&gt;
+   &lt;div class=&quot;card&quot; style=&quot;padding:13px;background:#0a1423;&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;CONTROL MODE&lt;/div&gt;&lt;div style=&quot;font-weight:800;color:#55c7ff;&quot;&gt;DEMO PREVIEW&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Website-only controls&lt;/div&gt;&lt;/div&gt;
+   &lt;div class=&quot;card&quot; style=&quot;padding:13px;background:#0a1423;&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;ENGINE VERSION&lt;/div&gt;&lt;div style=&quot;font-weight:800;color:var(--gold);&quot;&gt;V12&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Development build&lt;/div&gt;&lt;/div&gt;
+   &lt;div class=&quot;card&quot; style=&quot;padding:13px;background:#0a1423;&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;EXECUTION&lt;/div&gt;&lt;div id=&quot;pt-execution&quot; style=&quot;font-weight:800;&quot;&gt;DISABLED&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;No MT5 actions sent&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div style=&quot;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;&quot;&gt;
+   &lt;div&gt;&lt;label for=&quot;pt-market&quot; class=&quot;stat-label&quot; style=&quot;display:block;margin-bottom:6px;&quot;&gt;WATCHLIST PREVIEW&lt;/label&gt;&lt;select id=&quot;pt-market&quot; style=&quot;width:100%;padding:11px;border-radius:8px;background:#0a1423;color:var(--text);border:1px solid var(--line);&quot;&gt;&lt;option&gt;XAUUSD · Gold&lt;/option&gt;&lt;option&gt;Volatility 10 Index&lt;/option&gt;&lt;option&gt;Volatility 25 Index&lt;/option&gt;&lt;option&gt;Volatility 50 Index&lt;/option&gt;&lt;option&gt;Volatility 75 Index&lt;/option&gt;&lt;option&gt;Volatility 100 Index&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+   &lt;div&gt;&lt;label for=&quot;pt-timeframe&quot; class=&quot;stat-label&quot; style=&quot;display:block;margin-bottom:6px;&quot;&gt;ANALYSIS TIMEFRAME&lt;/label&gt;&lt;select id=&quot;pt-timeframe&quot; style=&quot;width:100%;padding:11px;border-radius:8px;background:#0a1423;color:var(--text);border:1px solid var(--line);&quot;&gt;&lt;option&gt;H4 trend / M15 entry concept&lt;/option&gt;&lt;option&gt;H4 trend analysis only&lt;/option&gt;&lt;option&gt;M15 entry study only&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div style=&quot;display:flex;flex-wrap:wrap;gap:10px;align-items:center;&quot;&gt;
+   &lt;button id=&quot;pt-start&quot; type=&quot;button&quot; style=&quot;border:0;border-radius:9px;padding:13px 20px;background:#168c62;color:white;font-weight:900;cursor:pointer;&quot;&gt;▶ START PREVIEW&lt;/button&gt;
+   &lt;button id=&quot;pt-stop&quot; type=&quot;button&quot; style=&quot;border:1px solid rgba(255,110,125,.4);border-radius:9px;padding:13px 20px;background:#54202d;color:#fff;font-weight:900;cursor:pointer;&quot;&gt;■ STOP&lt;/button&gt;
+   &lt;span id=&quot;pt-mode-label&quot; style=&quot;font-size:11px;color:var(--muted);&quot;&gt;SYSTEM STATE: IDLE&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div style=&quot;margin-top:17px;padding:13px 15px;border-radius:10px;background:rgba(22,140,255,.07);border:1px solid rgba(22,140,255,.18);&quot;&gt;
+   &lt;div class=&quot;stat-label&quot; style=&quot;margin-bottom:5px;&quot;&gt;ENGINE EVENT LOG&lt;/div&gt;
+   &lt;div id=&quot;pt-log&quot; aria-live=&quot;polite&quot; style=&quot;font:12px/1.6 monospace;color:#b9c9dc;&quot;&gt;[SYSTEM] Control deck loaded.&lt;br&gt;[LINK] MT5 terminal not connected.&lt;br&gt;[MODE] Demo preview only; no execution enabled.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p style=&quot;margin:13px 0 0;font-size:11px;line-height:1.55;color:var(--muted);&quot;&gt;Connection notice: This panel is currently a website interface preview. START PREVIEW and STOP only change the display state. A secure MT5 terminal connection has not been implemented, so these controls cannot start or stop an EA in MT5 and cannot place trades.&lt;/p&gt;
+ &lt;/section&gt;
+
+&lt;div class=&quot;grid stats&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;PROJECT VERSION&lt;/div&gt;&lt;div class=&quot;stat-value gold&quot;&gt;V12&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Engine designation&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;PROJECT STATUS&lt;/div&gt;&lt;div class=&quot;stat-value blue&quot; style=&quot;font-size:21px&quot;&gt;In development&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Early development stage&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;ROADMAP STAGES&lt;/div&gt;&lt;div class=&quot;stat-value&quot;&gt;6&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Planned development phases&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;TEST STATUS&lt;/div&gt;&lt;div class=&quot;stat-value amber&quot; style=&quot;font-size:21px&quot;&gt;Not tested&lt;/div&gt;&lt;div class=&quot;stat-foot&quot;&gt;Compilation and simulation pending&lt;/div&gt;&lt;/div&gt;
+ &lt;/div&gt;
+
+ &lt;div class=&quot;grid content&quot;&gt;
+  &lt;div class=&quot;grid&quot;&gt;
+   &lt;section class=&quot;card&quot; id=&quot;roadmap&quot;&gt;
+    &lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;Development roadmap&lt;/h2&gt;&lt;span class=&quot;tiny&quot;&gt;CURRENT PLAN&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;progress-row&quot;&gt;&lt;span&gt;Overall project progress&lt;/span&gt;&lt;b class=&quot;gold&quot;&gt;Early stage&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill goldfill&quot; style=&quot;width:12%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;stage&quot;&gt;&lt;div class=&quot;stage-num&quot;&gt;01&lt;/div&gt;&lt;div&gt;&lt;b&gt;H4 market analyser&lt;/b&gt;&lt;small&gt;Initial analysis-only code draft prepared; compilation/testing pending.&lt;/small&gt;&lt;/div&gt;&lt;span class=&quot;status draft&quot;&gt;DRAFT&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stage&quot;&gt;&lt;div class=&quot;stage-num&quot;&gt;02&lt;/div&gt;&lt;div&gt;&lt;b&gt;M15 signal module&lt;/b&gt;&lt;small&gt;Signal rules and validation logic.&lt;/small&gt;&lt;/div&gt;&lt;span class=&quot;status&quot;&gt;PLANNED&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stage&quot;&gt;&lt;div class=&quot;stage-num&quot;&gt;03&lt;/div&gt;&lt;div&gt;&lt;b&gt;Risk-control research&lt;/b&gt;&lt;small&gt;Protective rules and position-limit concepts.&lt;/small&gt;&lt;/div&gt;&lt;span class=&quot;status&quot;&gt;PLANNED&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stage&quot;&gt;&lt;div class=&quot;stage-num&quot;&gt;04&lt;/div&gt;&lt;div&gt;&lt;b&gt;Session-filter research&lt;/b&gt;&lt;small&gt;Configurable time rules and instrument limitations.&lt;/small&gt;&lt;/div&gt;&lt;span class=&quot;status&quot;&gt;PLANNED&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stage&quot;&gt;&lt;div class=&quot;stage-num&quot;&gt;05&lt;/div&gt;&lt;div&gt;&lt;b&gt;Module integration&lt;/b&gt;&lt;small&gt;Review interactions between components.&lt;/small&gt;&lt;/div&gt;&lt;span class=&quot;status&quot;&gt;PLANNED&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stage&quot;&gt;&lt;div class=&quot;stage-num&quot;&gt;06&lt;/div&gt;&lt;div&gt;&lt;b&gt;Simulation and documentation&lt;/b&gt;&lt;small&gt;Record results, limitations and issues.&lt;/small&gt;&lt;/div&gt;&lt;span class=&quot;status&quot;&gt;PLANNED&lt;/span&gt;&lt;/div&gt;
+   &lt;/section&gt;
+   &lt;section class=&quot;card&quot; id=&quot;modules&quot;&gt;
+    &lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;System modules&lt;/h2&gt;&lt;span class=&quot;tiny&quot;&gt;PLANNED ARCHITECTURE&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid modules&quot;&gt;
+     &lt;div class=&quot;module&quot;&gt;&lt;b class=&quot;blue&quot;&gt;01 / Market analysis&lt;/b&gt;&lt;p&gt;Higher-timeframe trend context and indicator calculations.&lt;/p&gt;&lt;/div&gt;
+     &lt;div class=&quot;module&quot;&gt;&lt;b class=&quot;gold&quot;&gt;02 / Signal research&lt;/b&gt;&lt;p&gt;Lower-timeframe conditions and signal validation.&lt;/p&gt;&lt;/div&gt;
+     &lt;div class=&quot;module&quot;&gt;&lt;b class=&quot;green&quot;&gt;03 / Risk controls&lt;/b&gt;&lt;p&gt;Protective logic, position limits and rule checks.&lt;/p&gt;&lt;/div&gt;
+     &lt;div class=&quot;module&quot;&gt;&lt;b class=&quot;amber&quot;&gt;04 / Test framework&lt;/b&gt;&lt;p&gt;Simulation, review and development reporting.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid&quot;&gt;
+   &lt;section class=&quot;card&quot; id=&quot;security&quot;&gt;
+    &lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;Security &amp; IP checklist&lt;/h2&gt;&lt;span class=&quot;tiny&quot;&gt;GUIDANCE&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;security-list&quot;&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;tick&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Keep original source files in a private, access-controlled location.&lt;/span&gt;&lt;/div&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;tick&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Maintain dated backups and a clear version history.&lt;/span&gt;&lt;/div&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;pending&quot;&gt;○&lt;/span&gt;&lt;span&gt;Add a copyright notice to original source and design files.&lt;/span&gt;&lt;/div&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;pending&quot;&gt;○&lt;/span&gt;&lt;span&gt;Set up controlled access before sharing any future build.&lt;/span&gt;&lt;/div&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;pending&quot;&gt;○&lt;/span&gt;&lt;span&gt;Review licensing and distribution terms before release.&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;notice&quot;&gt;IP means intellectual property. Never place passwords, private keys, broker credentials or private server details on this website.&lt;/div&gt;
+   &lt;/section&gt;
+   &lt;section class=&quot;card&quot; id=&quot;information&quot;&gt;
+    &lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;Project information&lt;/h2&gt;&lt;span class=&quot;tiny&quot;&gt;OVERVIEW&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;security-list&quot;&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;tiny&quot;&gt;PROJECT&lt;/span&gt;&lt;b&gt;PROFIT TUNNELS V12&lt;/b&gt;&lt;/div&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;tiny&quot;&gt;PLATFORM FOCUS&lt;/span&gt;&lt;b&gt;MetaTrader 5 / MQL5&lt;/b&gt;&lt;/div&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;tiny&quot;&gt;PROJECT TYPE&lt;/span&gt;&lt;b&gt;Private software development&lt;/b&gt;&lt;/div&gt;
+     &lt;div class=&quot;security-item&quot;&gt;&lt;span class=&quot;tiny&quot;&gt;WEBSITE&lt;/span&gt;&lt;b&gt;Project dashboard preview&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;footer&quot;&gt;&lt;span&gt;© 2026 PROFIT TUNNELS V12 · PRIVATE DEVELOPMENT PROJECT&lt;/span&gt;&lt;span&gt;Dashboard preview · No founder name displayed&lt;/span&gt;&lt;/div&gt;
+&lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+ const start=document.getElementById(&#x27;pt-start&#x27;);
+ const stop=document.getElementById(&#x27;pt-stop&#x27;);
+ const status=document.getElementById(&#x27;pt-status&#x27;);
+ const log=document.getElementById(&#x27;pt-log&#x27;);
+ const state=document.getElementById(&#x27;pt-mode-label&#x27;);
+ const execution=document.getElementById(&#x27;pt-execution&#x27;);
+ const market=document.getElementById(&#x27;pt-market&#x27;);
+ const timeframe=document.getElementById(&#x27;pt-timeframe&#x27;);
+ if(!start||!stop||!status||!log||!state||!execution) return;
+ function addLog(message){
+   const stamp=new Date().toLocaleTimeString();
+   log.innerHTML=(&#x27;[&#x27;+stamp+&#x27;] &#x27;+message+&#x27;&lt;br&gt;&#x27;+log.innerHTML).split(&#x27;&lt;br&gt;&#x27;).slice(0,6).join(&#x27;&lt;br&gt;&#x27;);
+ }
+ start.addEventListener(&#x27;click&#x27;,()=&gt;{
+   status.textContent=&#x27;● PREVIEW ACTIVE&#x27;;
+   status.style.color=&#x27;#54d6a0&#x27;;
+   status.style.borderColor=&#x27;rgba(84,214,160,.4)&#x27;;
+   state.textContent=&#x27;SYSTEM STATE: PREVIEW ACTIVE&#x27;;
+   execution.textContent=&#x27;DISABLED&#x27;;
+   execution.style.color=&#x27;#f0b95c&#x27;;
+   addLog(&#x27;Preview started for &#x27;+market.value+&#x27; · &#x27;+timeframe.value+&#x27;.&#x27;);
+   addLog(&#x27;Simulation display only; MT5 remains disconnected.&#x27;);
+ });
+ stop.addEventListener(&#x27;click&#x27;,()=&gt;{
+   status.textContent=&#x27;● STOPPED&#x27;;
+   status.style.color=&#x27;#f0b95c&#x27;;
+   status.style.borderColor=&#x27;rgba(240,185,92,.3)&#x27;;
+   state.textContent=&#x27;SYSTEM STATE: IDLE&#x27;;
+   execution.textContent=&#x27;DISABLED&#x27;;
+   execution.style.color=&#x27;&#x27;;
+   addLog(&#x27;Preview stopped. No MT5 command was sent.&#x27;);
+ });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;"
+          loading="lazy"
+          style="display:block;width:100%;height:1800px;border:0;background:#070b14;"
+          referrerpolicy="no-referrer"></iframe>
+</section>
+
+<footer><div class="container footer-row"><span>© 2026 PROFIT TUNNELS V12 · PRIVATE DEVELOPMENT PROJECT</span><span>Official project website concept · No founder name displayed</span></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
